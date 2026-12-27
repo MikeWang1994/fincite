@@ -1,0 +1,5 @@
+# 期望结论：无可判定引用（0 条）；table 脚注提示 1 处裸条款未判定。
+# 裸条款引用（「第 X 条」无书名、无文号归属）无法定位法规，按契约不抽取、不判 NOT_FOUND。
+# 跑法：
+#   python -m fincite check examples\demo_unknown.txt --as-of 2026-12-27 --format table
+根据相关规定第三条的要求办理。

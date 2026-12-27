@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fincite"
+version = "0.1.0"
+description = "Clause-level citation checker for Chinese financial regulations: does the document number exist, is that clause still in force, is the quote verbatim?"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+keywords = [
+    "citation", "grounding", "hallucination", "rag", "chinese",
+    "financial", "regulation", "compliance", "verification",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+    "Topic :: Text Processing :: Linguistic",
+    "Intended Audience :: Financial and Insurance Industry",
+]
+dependencies = [
+    "PyYAML>=6.0",
+]
+
+[project.scripts]
+fincite = "fincite.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["fincite*"]
+
+# 包内数据：发布前用 tools/prepare_package_data.py 把仓库根 data/ 复制到 fincite/data/，
+# 再由下面的 package-data 打进 wheel，装完即可用。
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.package-data]
+fincite = [
+    "data/*.yaml",
+    "data/regulations/*.yaml",
+    "data/evidence/*.md",
+    "data/evidence/raw/*.txt",
+]

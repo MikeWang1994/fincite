@@ -1,0 +1,16 @@
+# SYNTHETIC FIXTURE — not a real regulation
+reg_id: test-pending-0002
+doc_number: ""
+title: "待核示例规定"
+title_aliases: []
+issuer: ""
+level: ""
+effective_from: ""
+effective_to: ""
+status: pending
+supersedes: []
+source_url: ""
+retrieved_at: ""
+evidence_file: ""
+notes: "synthetic fixture, pending"
+clauses: []

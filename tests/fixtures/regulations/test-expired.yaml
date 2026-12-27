@@ -1,0 +1,18 @@
+# SYNTHETIC FIXTURE — not a real regulation
+reg_id: test-expired-0003
+doc_number: "TEST〔2020〕第 9 号"
+title: "旧版示例资金管理规定"
+title_aliases: []
+issuer: "示例机构"
+level: "规范性文件"
+effective_from: "2020-01-01"
+effective_to: "2023-12-31"
+status: verified
+supersedes: []
+source_url: "https://example.org/test-expired-0003"
+retrieved_at: "2026-12-27"
+evidence_file: ""
+notes: "synthetic fixture, expired"
+clauses:
+  - clause_id: "第一条"
+    text: "旧版规定第一条原文。"

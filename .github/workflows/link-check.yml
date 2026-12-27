@@ -1,0 +1,56 @@
+name: link-check
+
+on:
+  schedule:
+    - cron: "23 3 * * 1"   # 每周一 03:23 UTC
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  linkcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+      - name: Check every source_url is alive
+        id: check
+        continue-on-error: true
+        run: fincite linkcheck --data-dir data --json --out linkcheck-report.json
+      - name: Open an issue when a link dies
+        if: steps.check.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let body = 'Weekly link check failed. Some `source_url` values no longer resolve.\n\n';
+            try {
+              const report = JSON.parse(fs.readFileSync('linkcheck-report.json', 'utf8'));
+              const bad = (report.results || []).filter(r => !r.ok);
+              body += '| reg_id | url | status |\n|---|---|---|\n';
+              for (const r of bad) body += `| ${r.reg_id} | ${r.url} | ${r.status} |\n`;
+            } catch (e) {
+              body += 'Could not parse linkcheck-report.json. See the workflow log.';
+            }
+            body += '\n同一链接连续两周失败时，把该条目降级为 `status: pending` 并清空无法核实的字段，不要留着假数据。';
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `link check: ${new Date().toISOString().slice(0,10)} 有死链`,
+              body,
+            });
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linkcheck-report
+          path: linkcheck-report.json
+          if-no-files-found: ignore

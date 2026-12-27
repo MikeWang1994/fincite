@@ -1,0 +1,5 @@
+# 期望结论：VERIFIED / ok=true
+# 命中《人民币银行结算账户管理办法》（中国人民银行令〔2003〕第 5 号）第二条，现行有效。
+# 跑法：
+#   python -m fincite check examples\demo_verified.txt --as-of 2026-12-27 --format json
+根据《人民币银行结算账户管理办法》第二条，存款人在中国境内的银行开立的银行结算账户适用本办法。

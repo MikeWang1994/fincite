@@ -1,0 +1,14 @@
+reg_id: npc-commercial-bank
+doc_number: ""
+title: "中华人民共和国商业银行法"
+issuer: "全国人民代表大会常务委员会"
+level: "法律"
+effective_from: ""
+effective_to: ""
+status: pending
+supersedes: []
+source_url: ""
+retrieved_at: ""
+evidence_file: "data/evidence/npc-commercial-bank.md"
+notes: "现行有效版本为2015年修正；允许域名内未取得可逐字核对的全文 HTML（国家金融监督管理总局页面为前端渲染，可下载的 PDF 文本层标点与公布原文不一致），文号、施行日与条款待核。"
+clauses: []

@@ -1,0 +1,13 @@
+fincite
+Copyright 2026 fincite contributors
+
+This product includes software developed at the fincite project.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+Regulation data under data/ is licensed under CC BY 4.0 (see LICENSE-DATA.md).
+
+Disclaimer: this is a personal project. It is not affiliated with, endorsed by, or
+representing any institution. It does not provide legal advice. Regulation entries are
+structured excerpts of public official documents; every entry carries the official
+`source_url` and the retrieval date so that any reader can open the source and verify
+the text line by line.

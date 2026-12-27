@@ -1,0 +1,20 @@
+# SYNTHETIC FIXTURE — not a real regulation
+reg_id: test-verified-0001
+doc_number: "TEST〔2024〕第 1 号"
+title: "示例支付结算管理办法"
+title_aliases: ["支付结算办法"]
+issuer: "示例机构"
+level: "部门规章"
+effective_from: "2024-01-01"
+effective_to: ""
+status: verified
+supersedes: []
+source_url: "https://example.org/test-verified-0001"
+retrieved_at: "2026-12-27"
+evidence_file: ""
+notes: "synthetic fixture, not a real regulation"
+clauses:
+  - clause_id: "第一条"
+    text: "本办法适用于示例场景下的支付结算活动。"
+  - clause_id: "第十二条第二款"
+    text: "示例条款第二款原文内容。"

@@ -1,0 +1,5 @@
+# 期望结论：NOT_FOUND / title_not_in_registry（库内无此法规）
+# 若数据目录为空，引擎降级为 UNKNOWN/no_data_loaded，属预期行为，不猜。
+# 跑法：
+#   python -m fincite check examples\demo_not_found.txt --as-of 2026-12-27 --format json
+依据《不存在的资金管理办法》第三条办理相关业务。

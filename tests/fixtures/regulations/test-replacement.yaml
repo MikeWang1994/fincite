@@ -1,0 +1,18 @@
+# SYNTHETIC FIXTURE — not a real regulation
+reg_id: test-replacement-0004
+doc_number: "TEST〔2024〕第 2 号"
+title: "新版示例资金管理办法"
+title_aliases: []
+issuer: "示例机构"
+level: "部门规章"
+effective_from: "2024-01-01"
+effective_to: ""
+status: verified
+supersedes: ["TEST〔2020〕第 9 号"]
+source_url: "https://example.org/test-replacement-0004"
+retrieved_at: "2026-12-27"
+evidence_file: ""
+notes: "synthetic fixture, replaces test-expired-0003"
+clauses:
+  - clause_id: "第一条"
+    text: "新版办法第一条原文。"

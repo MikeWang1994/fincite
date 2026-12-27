@@ -1,0 +1,5 @@
+# 期望结论：STALE / not_yet_in_force（基准日早于生效日）
+# 被引《银行保险机构操作风险管理办法》2024-07-01 施行；下面用 2024-01-01 作为基准日。
+# 跑法：
+#   python -m fincite check examples\demo_stale.txt --as-of 2024-01-01 --format json
+见《银行保险机构操作风险管理办法》第二条。

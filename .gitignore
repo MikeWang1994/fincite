@@ -1,0 +1,30 @@
+# 字节码与缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# 虚拟环境
+.venv/
+venv/
+.env
+
+# 本地私密词表：不进仓库，见 CONTRIBUTING 与 tests/test_no_internal_terms.py
+blacklist/BLACKLIST.local.txt
+
+# 抓取中间产物
+data/evidence/raw/*.html
+!data/evidence/raw/.gitkeep
+
+# 构建期生成的包内数据副本：由 tools/prepare_package_data.py 从 data/ 复制，
+# data/ 才是唯一事实来源，副本不入库
+fincite/data/
+
+# 编辑器
+.idea/
+.vscode/
+.DS_Store

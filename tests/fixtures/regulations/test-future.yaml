@@ -1,0 +1,18 @@
+# SYNTHETIC FIXTURE — not a real regulation
+reg_id: test-future-0005
+doc_number: "TEST〔2027〕第 1 号"
+title: "尚未生效示例办法"
+title_aliases: []
+issuer: "示例机构"
+level: "部门规章"
+effective_from: "2027-01-01"
+effective_to: ""
+status: verified
+supersedes: []
+source_url: "https://example.org/test-future-0005"
+retrieved_at: "2026-12-27"
+evidence_file: ""
+notes: "synthetic fixture, not yet in force"
+clauses:
+  - clause_id: "第一条"
+    text: "尚未生效办法第一条原文。"

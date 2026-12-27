@@ -1,0 +1,55 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 2 * * 1"   # 每周一 02:17 UTC：坏链检查放这里，见 link-check.yml
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . pytest
+      - name: Unit tests
+        run: python -m pytest tests -q
+      - name: Data schema check (deep, verbatim self-proof)
+        run: fincite validate --data-dir data --deep
+      - name: Pending set is the known one (no silent growth)
+        # 不跑 --strict：待核条目是刻意的设计，--strict 会永远红。这里改为锁死待核集合，
+        # 一旦多出第三条 pending，说明有人抓取失败却没记录，CI 报错。
+        run: python tests/test_pending_set.py
+      - name: Coverage list is in sync with data/
+        run: |
+          fincite index --build --data-dir data
+          git diff --exit-code data/INDEX.yaml || (echo "INDEX.yaml 过期，请本地跑 fincite index --build 后提交" && exit 1)
+      - name: Wheel builds and carries its data
+        run: |
+          python -m pip install build
+          python tools/prepare_package_data.py
+          python -m build --wheel --outdir dist
+          python -m venv /tmp/wheelonly
+          /tmp/wheelonly/bin/pip install --quiet dist/*.whl
+          cd /tmp && /tmp/wheelonly/bin/fincite validate --deep
+          cd /tmp && /tmp/wheelonly/bin/fincite list | head -n 3
+
+  blacklist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scan for internal traces
+        run: python tests/test_no_internal_terms.py
