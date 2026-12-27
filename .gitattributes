@@ -1,0 +1,7 @@
+# 统一换行：仓库内文本一律 LF，Windows 检出也不转 CRLF。
+# 理由：data/evidence/raw/*.txt 是逐字自证的基准，换行符差异会让比对结果漂移。
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.whl binary
