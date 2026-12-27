@@ -36,8 +36,22 @@
 |---|---|---|
 | `.github/workflows/ci.yml` | 未在 GitHub 实跑 | pytest 双版本（3.10 / 3.12）+ `validate --strict --deep` + INDEX 新鲜度 + 黑名单扫描。本机已逐条手工跑通，但 Actions 环境未验证。Python 3.9 未实测，故 `requires-python = ">=3.10"`，不声称支持 3.9。 |
 | `.github/workflows/link-check.yml` | 未在 GitHub 实跑 | 周更坏链检查，失败自动开 issue。本机 `linkcheck` 已跑：20 条全部 200。 |
-| `tools/prepare_package_data.py` | 未在真实打包流程验证 | 发布前把仓库根 `data/` 复制进包内 `fincite/fincite/data`，因为 wheel 里没有仓库根目录。本机未跑 `python -m build` + 装 wheel 验证。 |
+| `tools/prepare_package_data.py` | 已验证 | 本机跑过完整链路：`prepare_package_data.py` → `python -m build` → 干净 venv 装 wheel → `fincite validate --deep` 0 错误、`fincite list/check` 正常。wheel 内 22 个法规 YAML + 22 份 raw 原文快照齐全，装完开箱可用。 |
 | PyPI / Hugging Face / awesome 清单 / MCP 目录 | **均未提交** | 需要账号，全部留给仓库所有者执行。`docs/PUBLISHING.md` 里是待提交的物料与命令，**没有任何"已发布"陈述**。 |
+
+## 三之二、实测记录（2026-12-27，Windows / Python 3.12.5）
+
+| 命令 | 结果 |
+|---|---|
+| `pytest tests -q` | 40 passed |
+| `fincite validate --data-dir data --deep` | 条目 22；错误 0；警告 2（两条 pending），exit 0 |
+| `fincite validate --data-dir data --strict` | exit 1（有 pending 即未达发布线，符合设计） |
+| `fincite linkcheck --data-dir data` | 20 条全部 OK 200，exit 0 |
+| `fincite index --build` + `git status` | INDEX.yaml 无差异，索引是新鲜的 |
+| `fincite check examples/readme_demo.txt --as-of 2026-12-27` | 5 条引用：VERIFIED / NOT_FOUND(title) / VERIFIED / UNKNOWN(data_pending) / NOT_FOUND(doc_number) |
+| 同上换 `--as-of 2024-06-01` | 第 3 条变 `STALE / not_yet_in_force`，同一引用两个基准日两种结论 |
+| `fincite verify ... --quote 被改写 --json` | `status VERIFIED / ok false / verbatim_mismatch`，退出码 3 |
+| 干净 venv 装 wheel 后 `fincite validate --deep` | 0 错误（证明包内数据自足） |
 
 ## 四、已知限制（能力边界，不是缺陷）
 
