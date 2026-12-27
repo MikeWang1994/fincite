@@ -116,7 +116,7 @@ python tools/export_dataset.py --data-dir data --out dist/hf
 ```bash
 python -m pip install huggingface_hub
 huggingface-cli login
-huggingface-cli upload <your-handle>/fincite-bench dist/hf . --repo-type dataset
+huggingface-cli upload MikeWang1994/fincite-bench dist/hf . --repo-type dataset
 ```
 
 **数据集卡片首段文案**（`tools/export_dataset.py` 生成的卡片里已包含，此处为定稿原文）：
@@ -146,19 +146,19 @@ License: data CC BY 4.0. Source documents remain the property of their issuing a
 ### 4.1 awesome-llm-eval
 
 ```
-- [fincite](https://github.com/<handle>/fincite) - Clause-level citation checker for Chinese financial regulations: verifies document numbers, clause currency as of a date, and verbatim quote match, with an official source link per line.
+- [fincite](https://github.com/MikeWang1994/fincite) - Clause-level citation checker for Chinese financial regulations: verifies document numbers, clause currency as of a date, and verbatim quote match, with an official source link per line.
 ```
 
 ### 4.2 awesome-RAG
 
 ```
-- [fincite](https://github.com/<handle>/fincite) - Grounding check for RAG output that cites Chinese financial regulations: flags non-existent document numbers, superseded clauses, and paraphrased quotes. CLI + MCP.
+- [fincite](https://github.com/MikeWang1994/fincite) - Grounding check for RAG output that cites Chinese financial regulations: flags non-existent document numbers, superseded clauses, and paraphrased quotes. CLI + MCP.
 ```
 
 ### 4.3 awesome-chinese-llm
 
 ```
-- [fincite](https://github.com/<handle>/fincite) - 中文金融法规条款级引用校验器：判断文号是否存在、该条在指定日期是否有效、引文是否逐字一致，每行附官方原文链接。
+- [fincite](https://github.com/MikeWang1994/fincite) - 中文金融法规条款级引用校验器：判断文号是否存在、该条在指定日期是否有效、引文是否逐字一致，每行附官方原文链接。
 ```
 
 **PR 描述模板**（三个通用，只改首句）：

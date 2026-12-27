@@ -5,7 +5,7 @@
 
 你可以自由复制、分发、修改、商用，唯一条件是署名：
 
-> 数据来源：fincite 项目（https://github.com/<your-handle>/fincite），条目原始出处以每条目的 `source_url` 为准。
+> 数据来源：fincite 项目（https://github.com/MikeWang1994/fincite），条目原始出处以每条目的 `source_url` 为准。
 
 ## 关于原始法规文本
 

@@ -72,7 +72,7 @@ source_datasets:
 
 ```python
 from datasets import load_dataset
-ds = load_dataset("<handle>/fincite-bench", split="train")
+ds = load_dataset("MikeWang1994/fincite-bench", split="train")
 verified = ds.filter(lambda r: r["status"] == "verified")
 ```
 
@@ -165,7 +165,7 @@ def main() -> int:
     print(f"导出完成：{out_dir}")
     print(f"  法规 {len(regs)} 部（verified {verified} / pending {pending}）")
     print(f"  条款 {len(clause_rows)} 条")
-    print("  下一步（需账号，作者本人执行）：huggingface-cli upload <handle>/fincite-bench "
+    print("  下一步（需账号，作者本人执行）：huggingface-cli upload MikeWang1994/fincite-bench "
           f"{out_dir} . --repo-type dataset")
     return 0
 
