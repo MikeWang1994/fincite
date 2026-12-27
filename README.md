@@ -23,7 +23,12 @@
 ## 安装与运行
 
 ```bash
-pip install -e .            # 尚未发布到 PyPI，先本地安装
+# 还没上 PyPI，直接装 v0.1.0 的 wheel（包内含全部 22 部法规数据，装完即可用）
+pip install https://github.com/MikeWang1994/fincite/releases/download/v0.1.0/fincite-0.1.0-py3-none-any.whl
+
+# 或从源码装
+git clone https://github.com/MikeWang1994/fincite && cd fincite && pip install -e .
+
 fincite check examples/readme_demo.txt --as-of 2026-12-27
 ```
 

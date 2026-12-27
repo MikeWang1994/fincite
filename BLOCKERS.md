@@ -38,7 +38,8 @@
 | `.github/workflows/link-check.yml` | **已启用** | 周更坏链检查，失败自动开 issue；下一次定时触发见 Actions 页面。本机 `linkcheck` 已跑：20 条全部 200。 |
 | `tools/prepare_package_data.py` | 已验证 | 本机跑过完整链路：`prepare_package_data.py` → `python -m build` → 干净 venv 装 wheel → `fincite validate --deep` 0 错误、`fincite list/check` 正常。wheel 内 22 个法规 YAML + 22 份 raw 原文快照齐全，装完开箱可用。 |
 | GitHub 仓库 | **已发布** | `https://github.com/MikeWang1994/fincite`（公开、topics 已设、首版 release `v0.1.0`）。推送走 REST API（本机 `github.com:443` 被重置），因此远端提交 sha 与本地不同，详见第五节。 |
-| PyPI / Hugging Face / awesome 清单 / MCP 目录 | **均未提交** | 需要各自账号的 token，全部留给仓库所有者执行。`docs/PUBLISHING.md` 里是待提交的物料与命令，**没有任何"已发布"陈述**。 |
+| PyPI / Hugging Face / awesome 清单 / MCP 目录 | **均未提交** | PyPI：本机无任何 PyPI 凭据（无 `.pypirc`、无 `PYPI_TOKEN`），`pypi.org` 网络可达，只差 token。Hugging Face：本机 `huggingface.co` 连接被重置（curl 返回 000），即使有 token 也传不上去，需换网络。awesome 清单 / MCP 目录 / Show HN：要你的账号身份去提 PR 与发帖。物料与命令见 `docs/PUBLISHING.md`，**没有任何"已发布"陈述**。 |
+| v0.1.0 wheel 资产 | **已上传** | `fincite-0.1.0-py3-none-any.whl` 挂在 release `v0.1.0` 下，`pip install <asset url>` 可直接装；已在干净 venv 只装 wheel 验证：`fincite validate --deep` 条目 22 / 错误 0 / 警告 2，`fincite list` 正常。 |
 
 ## 三之二、实测记录（2026-12-27，Windows / Python 3.12.5）
 

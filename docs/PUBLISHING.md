@@ -63,7 +63,13 @@ Known gaps: <list of status: pending entries, if any>.
 
 ## 2. PyPI
 
-**状态：未发布。** 打包已就绪（`pyproject.toml`），缺的是账号与 token。
+**状态：未发布。** 打包已就绪（`pyproject.toml`），缺的是账号与 token（本机没有任何 PyPI 凭据）。
+
+**在 PyPI 之前的替代安装路径已生效**：v0.1.0 的 wheel 已挂在 release 资产上，一条命令可装：
+
+```bash
+pip install https://github.com/MikeWang1994/fincite/releases/download/v0.1.0/fincite-0.1.0-py3-none-any.whl
+```
 
 作者本人执行：
 
@@ -246,7 +252,7 @@ Design choices worth arguing about:
 - Every row carries the official URL and the retrieval date, and CI checks those links weekly. If a link dies, the row gets downgraded, not quietly kept.
 
 Limits: 20 regulations, Chinese only, clause-level excerpts not full texts, no legal advice.
-Repo: <link>. Data is CC BY 4.0. Tell me which regulation you actually need next.
+Repo: https://github.com/MikeWang1994/fincite. Data is CC BY 4.0. Tell me which regulation you actually need next.
 ```
 
 ---
