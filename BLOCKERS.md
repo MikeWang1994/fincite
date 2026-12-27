@@ -34,10 +34,11 @@
 
 | 项 | 状态 | 说明 |
 |---|---|---|
-| `.github/workflows/ci.yml` | 未在 GitHub 实跑 | pytest 双版本（3.10 / 3.12）+ `validate --strict --deep` + INDEX 新鲜度 + 黑名单扫描。本机已逐条手工跑通，但 Actions 环境未验证。Python 3.9 未实测，故 `requires-python = ">=3.10"`，不声称支持 3.9。 |
-| `.github/workflows/link-check.yml` | 未在 GitHub 实跑 | 周更坏链检查，失败自动开 issue。本机 `linkcheck` 已跑：20 条全部 200。 |
+| `.github/workflows/ci.yml` | **已实跑** | 2026-12-27 首次推送后，`d935914` / `a01e17d` / `5842335` / `fb64177` 四次提交的 Actions 全部 `success`（pytest 3.10+3.12、`validate --deep`、INDEX 新鲜度、wheel 冒烟、黑名单）。 |
+| `.github/workflows/link-check.yml` | **已启用** | 周更坏链检查，失败自动开 issue；下一次定时触发见 Actions 页面。本机 `linkcheck` 已跑：20 条全部 200。 |
 | `tools/prepare_package_data.py` | 已验证 | 本机跑过完整链路：`prepare_package_data.py` → `python -m build` → 干净 venv 装 wheel → `fincite validate --deep` 0 错误、`fincite list/check` 正常。wheel 内 22 个法规 YAML + 22 份 raw 原文快照齐全，装完开箱可用。 |
-| PyPI / Hugging Face / awesome 清单 / MCP 目录 | **均未提交** | 需要账号，全部留给仓库所有者执行。`docs/PUBLISHING.md` 里是待提交的物料与命令，**没有任何"已发布"陈述**。 |
+| GitHub 仓库 | **已发布** | `https://github.com/MikeWang1994/fincite`（公开、topics 已设、首版 release `v0.1.0`）。推送走 REST API（本机 `github.com:443` 被重置），因此远端提交 sha 与本地不同，详见第五节。 |
+| PyPI / Hugging Face / awesome 清单 / MCP 目录 | **均未提交** | 需要各自账号的 token，全部留给仓库所有者执行。`docs/PUBLISHING.md` 里是待提交的物料与命令，**没有任何"已发布"陈述**。 |
 
 ## 三之二、实测记录（2026-12-27，Windows / Python 3.12.5）
 
@@ -61,7 +62,13 @@
 - **不做法律意见。** 工具回答的是"这条引用在文本上是否成立"，不回答"这个业务是否合规"。`README.md` 的"它不做什么"五条已明确。
 - **中文限定。** 文号抽取、条款体例、全角标点规范化都是按中文法规文本写的，不适用于英文法规或其他语种。
 
-## 五、下游衔接说明（给 harness 等调用方）
+## 五、发布状态与推送方式（2026-12-27）
+
+- 已发布：`https://github.com/MikeWang1994/fincite`（公开仓库、topics 已设、首版 release `v0.1.0`）。
+- **推送方式不是 `git push`**：这台机器上 `github.com:443` 被重置（`git push` 报 `Connection was reset`），`api.github.com` 可用，故历史是用 GitHub REST Git Data API 逐 blob/tree/commit 推上去的。后果：**远端各提交 sha 与本地不同**（内容、作者、提交信息一致，只是对象重算）。以后在有直连网络的机器上更新，建议重新 `git clone` 一份作为工作副本。
+- 仍未发布：PyPI、Hugging Face 数据集、三个 awesome 清单 PR、MCP 目录、Show HN——都需要另外的账号或 token；物料见 `docs/PUBLISHING.md`。
+
+## 六、下游衔接说明（给 harness 等调用方）
 
 1. `npc-commercial-bank` 与 `npc-cyber-security` 未纳入题库锚点。引用它们的题会得到 `UNKNOWN / data_pending`，判分时 `ref` 应记 null 而非 0。
 2. `data/INDEX.yaml` 由 `fincite index --build` 生成，CI 会在索引不新鲜时失败。新增或修改法规后必须重建。
